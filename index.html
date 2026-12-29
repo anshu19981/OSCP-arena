@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OSCP Arena — an unofficial offline trainer with 532 practical scenario questions aligned to the hands-on OSCP+ 2026 exam scope.">
+  <title>OSCP Arena — 532 Practical Scenario Questions · OSCP+ 2026 Trainer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <button class="brand" id="brandBtn" type="button" aria-label="OSCP Arena home">
+      <span class="brand-mark" aria-hidden="true"><span>&gt;</span><span>_</span></span>
+      <span class="brand-copy">
+        <strong>OSCP<span>ARENA</span></strong>
+        <small>KNOWLEDGE TRAINER</small>
+      </span>
+    </button>
+    <div class="top-actions">
+      <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" title="Toggle sound effects">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="soundLabel">SFX ON</span>
+      </button>
+      <button class="ghost-btn" id="helpBtn" type="button">How to play</button>
+      <button class="icon-btn" id="resetBtn" type="button" title="Reset progress" aria-label="Reset progress">&#8634; Reset</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- ============================= HOME ============================= -->
+    <section id="screen-home" class="screen active" aria-labelledby="homeTitle">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> UNOFFICIAL PRACTICE &bull; OSCP+ 2026 SCOPE</div>
+          <h1 id="homeTitle">532 scenarios.<br><span class="grad-text">10 domains.</span> One arena.</h1>
+          <p class="lead">
+            Hands-on style scenarios: enumeration, web attacks, SQLi, password cracking, Linux/Windows privesc, Active Directory, pivoting, exploit workflow, plus the essential proof and report steps. Built to reinforce what you practise in labs and boxes.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="heroQuickBtn" type="button">
+              <span class="btn-icon" aria-hidden="true">&#9654;</span> Quick Play &mdash; 20 Q
+            </button>
+            <button class="btn btn-secondary btn-lg" id="heroExamBtn" type="button">
+              <span class="btn-icon" aria-hidden="true">&#9201;</span> Exam Sprint &mdash; 100 Q
+            </button>
+          </div>
+          <div class="hero-meta">
+            <span>532 practical scenarios &middot; 10 domains</span>
+            <span>Hands-on focused &middot; no ADCS/BOF/cloud filler</span>
+            <span>No signup &middot; works offline</span>
+          </div>
+        </div>
+
+        <aside class="operator-card" aria-label="Operator progress">
+          <div class="card-topline">
+            <span>OPERATOR STATUS</span>
+            <span class="chip chip-cyan" id="operatorLevelChip">LVL 1</span>
+          </div>
+          <div class="rank-row">
+            <div class="rank-badge" id="rankBadge" aria-hidden="true">01</div>
+            <div class="rank-copy">
+              <span class="micro-label">CURRENT RANK</span>
+              <strong id="rankName">Recon Rookie</strong>
+            </div>
+          </div>
+          <div class="xp-head"><span>XP PROGRESS</span><span><b id="xpValue">0</b> XP</span></div>
+          <div class="progress progress-lg" role="progressbar" aria-label="XP progress to next rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xpProgress"><div class="progress-fill" id="xpBar"></div></div>
+          <div class="operator-next"><span id="rankNext">Next rank at 100 XP</span><span id="rankNextName"></span></div>
+          <div class="stat-grid">
+            <div class="mini-stat"><strong id="statExplored">0</strong><span>Explored / 532</span></div>
+            <div class="mini-stat"><strong id="statAccuracy">0%</strong><span>Accuracy</span></div>
+            <div class="mini-stat"><strong id="statStreak">0</strong><span>Best streak</span></div>
+          </div>
+          <div class="operator-foot">
+            <div class="coverage"><span>Question bank coverage</span><b id="coverageText">0 / 532</b></div>
+            <div class="progress"><div class="progress-fill progress-fill-lime" id="coverageBar"></div></div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="content-section" aria-labelledby="modesTitle">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">01 / SELECT MODE</span>
+            <h2 id="modesTitle">Pick your run</h2>
+          </div>
+          <p>Instant feedback in practice modes. Silence and a countdown in Exam Sprint.</p>
+        </div>
+        <div class="mode-grid">
+          <article class="mode-card mode-quick">
+            <div class="mode-top"><span class="mode-tag">WARM-UP</span><span class="mode-icon" aria-hidden="true">&#9889;</span></div>
+            <h3>Quick Play</h3>
+            <p>20 practical scenario questions from across all 10 domains. Instant feedback with explanations.</p>
+            <ul class="mode-facts">
+              <li><span>20</span> scenarios</li>
+              <li><span>No limit</span> timer</li>
+              <li><span>+XP</span> every correct answer</li>
+            </ul>
+            <button class="btn btn-primary btn-block" id="quickModeBtn" type="button">Start Quick Play <span aria-hidden="true">&rarr;</span></button>
+          </article>
+
+          <article class="mode-card mode-exam">
+            <div class="mode-top"><span class="mode-tag">KNOWLEDGE SPRINT</span><span class="mode-icon" aria-hidden="true">&#9201;</span></div>
+            <h3>Exam Sprint</h3>
+            <p>100 questions weighted to an unofficial 2026 hands-on blueprint: 92 practical-domain questions + 8 exam essentials/reporting questions. No hints until submit.</p>
+            <ul class="mode-facts">
+              <li><span>100</span> practice-weighted Q</li>
+              <li><span>90:00</span> countdown</li>
+              <li><span>80%+</span> practice benchmark</li>
+            </ul>
+            <p class="mode-note">Knowledge check only &mdash; not the 23h45m practical exam. Official OSCP+ now uses equated scaled scoring (400/500), not a fixed raw pass mark.</p>
+            <button class="btn btn-amber btn-block" id="examModeBtn" type="button">Start Exam Sprint <span aria-hidden="true">&rarr;</span></button>
+          </article>
+
+          <article class="mode-card mode-review">
+            <div class="mode-top"><span class="mode-tag">SPACED REVIEW</span><span class="mode-icon" aria-hidden="true">&#8635;</span></div>
+            <h3>Review Mistakes</h3>
+            <p>Every question you miss enters your error queue. Answer it correctly to clear it.</p>
+            <ul class="mode-facts">
+              <li><span id="reviewCountInline">0</span> queued</li>
+              <li><span>Instant</span> feedback</li>
+              <li><span>Clears</span> on correct</li>
+            </ul>
+            <button class="btn btn-secondary btn-block" id="reviewModeBtn" type="button">Review Mistakes <span class="count-pill" id="reviewCountBadge">0</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section" aria-labelledby="campaignTitle">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">02 / CAMPAIGN</span>
+            <h2 id="campaignTitle">10 stages. 532 scenarios.</h2>
+          </div>
+          <p>Stage sizes follow the domain blueprint (16&ndash;90 questions each). Score 60% or higher to clear a stage and unlock the next. Every stage can also be drilled freely, even while locked.</p>
+        </div>
+        <div id="stageGrid" class="stage-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="content-section" id="historySection" aria-labelledby="historyTitle" hidden>
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">03 / ACTIVITY LOG</span>
+            <h2 id="historyTitle">Recent runs</h2>
+          </div>
+          <p>Your last few sessions, stored only in this browser.</p>
+        </div>
+        <div class="history-card">
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================= QUIZ ============================= -->
+    <section id="screen-quiz" class="screen" aria-labelledby="questionText" hidden>
+      <div class="quiz-wrap">
+        <div class="quiz-topbar">
+          <button class="ghost-btn" id="quitQuizBtn" type="button"><span aria-hidden="true">&larr;</span> Exit</button>
+          <div class="quiz-heading">
+            <span class="chip" id="quizModeChip">QUICK PLAY</span>
+            <strong id="quizTitle">Quick Play</strong>
+          </div>
+          <div class="quiz-timer" id="quizTimer" role="timer" aria-label="Elapsed time">00:00</div>
+        </div>
+
+        <div class="quiz-progress-row">
+          <div class="progress progress-lg"><div class="progress-fill" id="quizProgressBar"></div></div>
+          <span id="quizProgressText">Question 1 / 20</span>
+        </div>
+
+        <div class="quiz-layout">
+          <div class="quiz-main" id="quizMain">
+            <div class="question-meta">
+              <span class="chip chip-cat" id="qCategoryChip">RECON</span>
+              <span class="chip diff-chip" id="qDiffChip">EASY</span>
+              <span class="chip chip-type" id="qTypeChip">SCENARIO</span>
+              <span class="q-index" id="qIndex">Q01</span>
+            </div>
+
+            <h2 class="question-text" id="questionText">Question text</h2>
+
+            <div class="options" id="optionsList" role="group" aria-labelledby="questionText"></div>
+
+            <div class="feedback" id="feedbackPanel" hidden aria-live="polite">
+              <div class="feedback-head">
+                <span class="feedback-icon" id="feedbackIcon" aria-hidden="true">&#10003;</span>
+                <div>
+                  <strong id="feedbackTitle">Correct</strong>
+                  <span id="feedbackSub"></span>
+                </div>
+              </div>
+              <p id="feedbackExplanation"></p>
+            </div>
+
+            <div class="quiz-actions">
+              <button class="btn btn-ghost" id="prevBtn" type="button" hidden><span aria-hidden="true">&larr;</span> Previous</button>
+              <span class="actions-spacer"></span>
+              <button class="btn btn-ghost" id="markBtn" type="button" hidden>Mark for review</button>
+              <button class="btn btn-ghost" id="clearBtn" type="button" hidden>Clear answer</button>
+              <button class="btn btn-primary" id="nextBtn" type="button" disabled>Next <span aria-hidden="true">&rarr;</span></button>
+            </div>
+          </div>
+
+          <aside class="quiz-aside" aria-label="Run telemetry">
+            <div class="aside-card" id="liveCard">
+              <div class="aside-title">LIVE TELEMETRY</div>
+              <div class="telemetry-grid" id="liveTelemetry">
+                <div><strong id="liveScore">0</strong><span>Score</span></div>
+                <div><strong id="liveStreak">0</strong><span>Streak</span></div>
+                <div><strong id="liveXp">+0</strong><span>XP</span></div>
+                <div><strong id="liveAccuracy">&mdash;</strong><span>Accuracy</span></div>
+              </div>
+              <div class="aside-note" id="quizAsideNote">Pick an answer to lock it in. Keyboard: 1&ndash;4 or A&ndash;D.</div>
+            </div>
+
+            <div class="aside-card" id="paletteCard" hidden>
+              <div class="aside-title">QUESTION MAP <span id="paletteProgress">0 / 100</span></div>
+              <div class="palette" id="paletteGrid"></div>
+              <div class="palette-legend">
+                <span><i class="legend-dot dot-answered"></i>Answered</span>
+                <span><i class="legend-dot dot-marked"></i>Marked</span>
+                <span><i class="legend-dot dot-current"></i>Current</span>
+              </div>
+            </div>
+
+            <div class="aside-card">
+              <div class="aside-title">SHORTCUTS</div>
+              <div class="shortcut-row"><span><kbd>1</kbd>&ndash;<kbd>4</kbd></span><span>Select answer</span></div>
+              <div class="shortcut-row"><span><kbd>Enter</kbd></span><span>Next / submit</span></div>
+              <div class="shortcut-row"><span><kbd>&larr;</kbd> <kbd>&rarr;</kbd></span><span>Navigate in Exam Sprint</span></div>
+              <div class="shortcut-row"><span><kbd>M</kbd></span><span>Mark for review (exam)</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= RESULT ============================= -->
+    <section id="screen-result" class="screen" aria-labelledby="resultTitle" hidden>
+      <div class="result-wrap">
+        <div class="result-hero">
+          <div class="result-copy">
+            <span class="section-kicker" id="resultKicker">RUN COMPLETE</span>
+            <h1 id="resultTitle">Strong run.</h1>
+            <p id="resultSubtitle"></p>
+            <div class="result-chips" id="resultChips"></div>
+            <div class="result-actions">
+              <button class="btn btn-primary" id="resultAgainBtn" type="button">Play again</button>
+              <button class="btn btn-secondary" id="resultReviewBtn" type="button">Review mistakes <span class="count-pill" id="resultReviewCount">0</span></button>
+              <button class="btn btn-ghost" id="resultHomeBtn" type="button"><span aria-hidden="true">&larr;</span> Back to home</button>
+            </div>
+          </div>
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 200 200" role="img" aria-label="Score percentage">
+              <circle class="score-track" cx="100" cy="100" r="84"></circle>
+              <circle class="score-meter" id="scoreMeter" cx="100" cy="100" r="84"></circle>
+            </svg>
+            <div class="score-center">
+              <strong id="resultPercent">0%</strong>
+              <span id="resultScore">0 / 0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-stats" id="resultStats"></div>
+
+        <div class="result-grid">
+          <section class="panel-card" aria-labelledby="breakdownTitle">
+            <div class="card-heading">
+              <h3 id="breakdownTitle">Domain breakdown</h3>
+              <span>Accuracy in this run</span>
+            </div>
+            <div id="resultBreakdown" class="breakdown-list"></div>
+          </section>
+
+          <section class="panel-card" aria-labelledby="missedTitle">
+            <div class="card-heading">
+              <h3 id="missedTitle">Missed questions</h3>
+              <span id="missedCount">0 to review</span>
+            </div>
+            <div id="missedList" class="missed-list"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>OSCP Arena &mdash; unofficial practice trainer. Not affiliated with OffSec; contains no real exam questions.</span>
+    <span>Aligned to OSCP+ 2026 scope; verify current rules with OffSec. Pair this with labs, AD chains, and report practice.</span>
+  </footer>
+
+  <!-- Generic modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1" id="modalBox">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close dialog">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
