@@ -1,116 +1,106 @@
 # OSCP Arena — 532 Scenario Questions (OSCP+ 2026 Trainer)
 
-Ek offline, browser-based practice game jo current **OSCP+ exam scope** ke practical tools, commands aur attack workflows ki knowledge layer train karti hai.
-**532 practical scenario-based questions**, 10 exam-aligned domains, instant feedback, hands-on-focused Exam Sprint, campaign, mistake review, XP aur ranks.
+An offline, browser-based practice game designed to train the knowledge layer behind practical tools, commands, and attack workflows in the current OSCP+ exam scope. It features **532 practical scenario-based questions** across 10 exam-aligned domains, with instant feedback, a hands-on-focused Exam Sprint, Campaign mode, mistake review, XP, and ranks.
 
-> **Disclaimer:** Yeh unofficial practice trainer hai — OffSec ya OSCP se affiliated nahi hai. Isme koi real exam question nahi hai. OSCP+ ek 23h45m hands-on practical exam hai, isliye iske saath labs, boxes, Active Directory chains, proof handling aur report writing practice zaroor karo.
+> **Disclaimer:** This is an **unofficial** practice trainer and is not affiliated with OffSec or OSCP. It contains no real exam questions. OSCP+ is a 23h45m hands-on practical exam — be sure to pair this trainer with live labs, standalone boxes, Active Directory chains, proof screenshots, and report-writing practice.
 
-## Practical rebalance (latest update)
+## Live Demo
 
-- **Reporting/exam essentials trimmed:** reporting 58 se **16 questions** (29 se 8 facts) — sirf essential 2026 structure, scaled scoring, proof rules, modified-exploit documentation aur report upload. Baaki practical domains me expand kiya gaya hai.
-- **ADCS removed:** Active Directory Certificate Services / certificate template (ESC) questions completely hata diye gaye hain; AD bank me unki jagah practical **Kerbrute** aur **ms-DS-MachineAccountQuota** facts hain.
-- **Naye practical facts:** total **21 naye hands-on facts** add hue — recon me `smbmap`/`ffuf -fs`/`feroxbuster`, web me command-injection `IFS` bypass/PHP session file LFI/Apache `.htaccess` upload/XSS cookie exfiltration, SQLi me `GROUP_CONCAT()`/UNION NULL padding/second-order SQLi, password me Hashcat 13100/18200/`zip2john`, Linux me `sudo vim` escape/`cap_dac_read_search`/writable systemd service/`/etc/cron.d`, Windows me DLL hijacking/`wesng`/`reg save`/`SeManageVolumePrivilege`.
-- **Exam Sprint blueprint:** **92/100 questions practical domains** se, sirf **8/100 exam essentials/reporting** se — AD 26, Linux 12, Windows 12, web 11, recon 7, SQLi 7, password 6, pivoting 6, tooling 5, reporting 8.
+`https://anshu19981.github.io/OSCP-arena/`
 
-## 2026 exam alignment (research summary)
+## 2026 OSCP+ Scope & Updates
 
-- **Timing:** hands-on exam **23 hours 45 minutes**; uske baad **24-hour report window**, jo aapke *scheduled exam end time* se start hoti hai — early finish karne par bhi deadline scheduled end + 24h hi rehti hai.
-- **Structure:** 3 standalone machines (20 raw points each = 60) + 1 Active Directory set of 3 machines (40 points: 10 / 10 / 20). AD set assumed-breach scenario hai jisme start mein username/password milta hai; pivoting required ho sakti hai. Total maximum **100 raw points**.
-- **Scaled scoring:** **1 December 2026, 08:00 GMT** se start hone wale exams ke liye OffSec **equated scaled scoring** use karta hai — score **100–500** scale par, aur **400 passing score** hai. Koi fixed raw pass cutoff nahi hai; 400 ke liye kitne raw points chahiye, ye exam set ke hisaab se badalta hai aur publish nahi hota. Isliye raw 70% ko official pass mark mat samjho. Purana fixed 70 raw pass mark sirf 1 Dec 2026 se pehle wale exams ke liye tha.
-- **Results:** submitted report hamesha grade hoti hai; equated scaled scoring ke saath results mein **up to 15 business days** lag sakte hain.
-- **Reporting & proofs:** `local.txt` (initial access) aur `proof.txt` (root/Administrator-level access) ko interactive shell mein original location se `cat`/`type` karke padhna hoga; same screenshot mein target IP bhi dikhna chahiye (web shell valid nahi). Proof contents exam end se pehle Exam Control Panel mein submit karo. Report PDF `OSCP-OS-XXXXX-Exam-Report.pdf` ko passwordless `.7z` (max 200 MB, sirf PDF andar) mein `upload.offsec.com` par 24h ke andar upload karo aur MD5 verify karo. Har step, command aur output document karo.
-- **Metasploit rule:** Auxiliary/Exploit/Post modules aur Meterpreter sirf **ek chosen target machine** par; `check` / failed attempt bhi target lock kar deta hai, aur Metasploit se pivoting allowed nahi. `msfvenom` aur `multi/handler` sab targets par allowed hain, lekin Meterpreter payload phir bhi one-target limit mein aata hai.
-- **Prohibited:** SQLmap, SQLninja, db_autopwn, browser_autopwn jaise automatic exploitation tools; Nessus, Nexpose, OpenVAS, Canvas, Core Impact, SAINT jaise mass scanners; Metasploit Pro / Burp Pro jaise commercial tools; AI chatbots/LLMs exam ya reporting ke dauran. Exam ke baare mein online discuss karna ya dusron se hints/assistance lena bhi prohibited hai — Discord par existing information search karna allowed hai, lekin exam discuss karna ya help maangna banned hai. IP/ARP/DNS/NBNS/LLMNR spoofing-poisoning (including Responder poisoning) banned hai.
-- **Allowed examples:** Nmap + NSE, Nikto, Burp Free, DirBuster; Responder tool allowed hai lekin poisoning/spoofing nahi; manual AD tooling jaise BloodHound Legacy/Community, SharpHound, PowerView, Rubeus, Mimikatz, Impacket, evil-winrm, CrackMapExec. PowerShell PSSession / PowerShell Core interactive shell ke roop mein allowed hai.
-- **Out of current scope / excluded from this trainer:** **ADCS / Active Directory Certificate Services (certificate template / ESC attacks)**, buffer overflows / legacy stack BOF, cloud/AWS, client-side attacks, phishing/social engineering, aur spoofing/poisoning. Current PEN-200 syllabus ka koi bhi topic jo explicitly prohibited nahi hai, exam mein aa sakta hai — current official exam guide/FAQ zaroor verify karo.
+- **Practical focus:** Trimmed out-of-scope and low-value trivia (legacy buffer overflows, ADCS/ESC, DC-breaking CVEs like ZeroLogon/PrintNightmare, coercion/relaying like PetitPotam, RBCD/MAQ, Golden/Silver Ticket persistence, basic Burp definitions, and redundant SQLi helpers).
+- **Hands-on additions:** Expanded coverage using real OSCP+ workflows — `nmap -Pn`, `ffuf` vhost & parameter fuzzing, anonymous FTP (binary mode), `onesixtyone`, Jenkins Script Console & `credentials.xml` loot, exposed `.git` (`git-dumper`), PHP filter chains, WebDAV upload, CMS admin editor RCE, SSTI, IDOR, Tomcat Manager WAR upload, MSSQL linked servers & `IMPERSONATE`, PostgreSQL `COPY FROM PROGRAM`, SQLite `sqlite_master`, MySQL `secure_file_priv`, `CeWL`, `office2john`, bcrypt (`-m 3200`), TTY stabilization, file transfers, `GodPotato`, AMSI bypass, `IEX` cradles, `diskshadow` + `robocopy /b`, `bloodhound-python`, `faketime`, `LDAP description` passwords, Targeted Kerberoasting, Shadow Credentials, GPO abuse, `smbexec.py`, `xfreerdp /pth:`, Ligolo-ng double pivoting, `plink.exe`, and MinGW cross-compilation.
+- **Exam Essentials:** Covers the 2026 exam structure, equated scaled scoring, proof rules, AI chatbot ban, 24-revert limit, removal of lab bonus points, Metasploit `check` single-target lock-in, modified-exploit documentation, and `.7z` report upload requirements.
 
-## Kaise chalayein
+## 2026 Exam Alignment Summary
+
+- **Timing:** 23 hours 45 minutes for the hands-on exam, followed by a 24-hour report window starting at your scheduled exam end time (finishing early does not shift the deadline).
+- **Structure:** 3 standalone machines (20 raw points each = 60) + 1 Active Directory set of 3 machines (40 raw points: 10 / 10 / 20). The AD set is an assumed-breach scenario starting with valid domain credentials; pivoting may be required. Total maximum: **100 raw points**.
+- **Scaled scoring:** For exams starting on or after **December 1, 2026 at 08:00 GMT**, OffSec uses equated scaled scoring on a **100–500** scale, with **400 as the passing score**. There is no fixed published raw pass cutoff; the old fixed 70 raw cutoff applied only before that date.
+- **Results:** Submitted reports are graded, and results under scaled scoring can take up to 15 business days.
+- **Proofs & reporting:** `local.txt` (initial access) and `proof.txt` (root/Administrator-level access) must be read with `cat`/`type` from their original locations inside an **interactive shell**, with the target IP visible in the same screenshot (web shells are invalid). Submit proof contents in the Exam Control Panel before time ends. Archive the PDF `OSCP-OS-XXXXX-Exam-Report.pdf` into a non-password-protected `.7z` file (max 200 MB, PDF only inside) and upload it to `upload.offsec.com` within 24 hours, verifying the MD5 hash.
+- **Metasploit rule:** Auxiliary/Exploit/Post modules and the Meterpreter payload are limited to **one** chosen target machine (`check` or a failed attempt still locks that target), and Metasploit cannot be used for pivoting. `msfvenom` and `multi/handler` are allowed on all targets, though a Meterpreter payload still counts under the one-target rule.
+- **Prohibited:** Automatic exploitation tools (`sqlmap`, `SQLninja`, `db_autopwn`, `browser_autopwn`), mass vulnerability scanners (`Nessus`, `Nexpose`, `OpenVAS`, `Canvas`, `Core Impact`, `SAINT`), commercial tools (`Metasploit Pro`, `Burp Pro`), AI chatbots/LLMs during both the exam and reporting phase, asking for hints/help online, and IP/ARP/DNS/NBNS/LLMNR spoofing or poisoning (including Responder poisoning).
+- **Allowed examples:** Nmap (+ NSE), Nikto, Burp Free, DirBuster, `gobuster`/`ffuf`/`feroxbuster`, BloodHound Legacy/Community, SharpHound, PowerView, Rubeus, Mimikatz, Impacket, `evil-winrm`, NetExec/CrackMapExec, PowerShell Core/PSSession, and Responder **without** poisoning/spoofing.
+- **Out of scope / excluded from this trainer:** ADCS (ESC templates), legacy buffer overflows, cloud/AWS, client-side/phishing attacks, and prohibited spoofing/poisoning. Always verify the latest official OffSec Exam Guide and FAQ before exam day.
+
+## How to Run
 
 ```bash
 cd oscp-arena
 ./run.sh
 ```
 
-Phir browser mein kholo: **http://127.0.0.1:8090**
-
-Doosra port chahiye to:
+Then open `http://127.0.0.1:8090` in your browser. To use a different port:
 
 ```bash
 PORT=9000 ./run.sh
 ```
 
-`run.sh` Python 3 ka built-in static server use karta hai. Koi installation, internet ya build step nahi chahiye. `index.html` ko directly double-click bhi kar sakte ho, lekin local server se `localStorage` aur audio zyada reliably chalte hain.
+`run.sh` uses Python 3's built-in static HTTP server — no installation, internet access, or build step required. You can also open `index.html` directly, though a local server makes `localStorage` and Web Audio more reliable.
 
-## Question bank
+## Question Bank
 
-- **532 genuine practical scenario-based questions** — **266 curated facts × 2 alag scenario questions** (koi filler/placeholder nahi, koi plain "concept recall" question nahi).
-  - **`-a` variant:** field situation diya hota hai — best term / tool / command / technique choose karo.
-  - **`-b` variant:** alag follow-up scenario — best action / conclusion / takeaway choose karo (option mein term + action explanation dono hote hain).
-- Har question mein **4 options** aur ek explanation hai; options same category ke facts se aate hain.
-- Difficulty mix: **178 easy, 274 medium, 48 hard** (XP: 10 / 15 / 20).
-- Bank IDs stable hain (`recon-01-a`, `web-17-b`, etc.); duplicate IDs, duplicate stems, duplicate options, category counts aur 532 total generator validate karta hai.
+- **532 scenario-based questions** — **266 curated facts × 2 distinct scenario variants** (no filler or plain recall trivia):
+  - `-a` variant: given a field situation, choose the best term, tool, command, or technique.
+  - `-b` variant: given a follow-up situation, choose the best action, conclusion, or takeaway.
+- Each question includes 4 unique options (drawn from the same category) and an explanation.
+- **Difficulty mix:** 196 easy, 294 medium, 42 hard (XP: 10 / 15 / 20).
+- Stable IDs (`recon-02-a`, `web-15-b`, etc.); the generator validates unique IDs, stems, options, category counts, and the 532 total.
 
 | # | Domain | Questions | Focus |
 |---|--------|-----------|-------|
-| 01 | Recon & Enumeration | 42 | Nmap, DNS, SMB/RPC, SNMP, SMTP, `smbmap`, `ffuf` filters, `feroxbuster` |
-| 02 | Web Application Attacks | 74 | XSS, traversal, LFI/RFI, upload bypasses, command injection filters, cookie theft |
-| 03 | SQL Injection | 42 | Manual SQLi, UNION/NULL padding, blind inference, `GROUP_CONCAT()`, second-order SQLi |
-| 04 | Password Attacks & Hashes | 46 | Hashcat modes (1000/5600/1800/13100/18200), John helpers, spraying, credentials |
-| 05 | Linux Privilege Escalation | 62 | Sudo/GTFOBins, SUID, capabilities, cron, systemd, credentials, NFS, containers, kernel |
-| 06 | Windows Privilege Escalation | 62 | Token privileges, service abuse, DLL hijacking, creds, ACLs, LSASS, tasks, exploit suggester |
-| 07 | Active Directory Attacks | 90 | AD enumeration (`Kerbrute`), Kerberos abuse, ACLs, delegation, RBCD/quota, lateral movement |
-| 08 | Pivoting, Tunneling & Port Redirection | 36 | SSH forwarding, proxychains, socat, Chisel, sshuttle, Ligolo-ng, shells |
-| 09 | Exploits, Tooling & Metasploit | 30 | Public exploit workflow, exploit modification, payloads, Metasploit exam rules |
-| 10 | Exam Essentials & Reporting | 16 | 2026 structure, scaled scoring, proof rules, modified-exploit docs, 7z upload |
+| 01 | Recon & Enumeration | 48 | Nmap (`-Pn`, `-sV`, `-p-`, `-sU`), DNS, SMB/RPC, SNMP (`onesixtyone`), SMTP, FTP, `ffuf` vhost/filters, `feroxbuster` |
+| 02 | Web Application Attacks | 74 | LFI/RFI, PHP filter chains, log poisoning, file upload bypasses, WebDAV, command injection, SSTI, IDOR, `.git`, Tomcat, Jenkins, CMS RCE |
+| 03 | SQL Injection | 32 | Auth bypass, UNION, blind SQLi, `information_schema`, SQLite, `LOAD_FILE`/`INTO OUTFILE`, `secure_file_priv`, PostgreSQL `COPY`, MSSQL `xp_cmdshell`/`IMPERSONATE`/linked servers, `sqlmap` ban |
+| 04 | Password Attacks & Hashes | 52 | Hydra, `CeWL`, Hashcat modes (`1000`/`5600`/`1800`/`3200`/`13100`/`18200`), John helpers (`ssh2john`/`zip2john`/`office2john`/`keepass2john`), spraying, NetExec `--local-auth`, Responder rule |
+| 05 | Linux Privilege Escalation | 68 | TTY stabilization, file transfers, `sudo`/GTFOBins, `PYTHONPATH`, SUID, capabilities, cron, systemd, creds, NFS, containers, Looney Tunables, kernel paths |
+| 06 | Windows Privilege Escalation | 74 | Token privileges (`GodPotato`/`PrintSpoofer`/`diskshadow`), services, DLL hijacking, `AlwaysInstallElevated`, `Winlogon`, LSASS, AMSI bypass, `IEX` cradles, file transfers, `wesng` |
+| 07 | Active Directory Attacks | 90 | `bloodhound-python`, LDAP descriptions, Kerberoasting, Targeted Kerberoasting, AS-REP, ACL abuse, Shadow Credentials, GPO abuse, delegation, `faketime`, `smbexec`/`wmiexec`/`psexec`, `xfreerdp /pth:` |
+| 08 | Pivoting, Tunneling & Port Redirection | 42 | Localhost port discovery, SSH forwarding, `proxychains`, `socat`, Chisel, `sshuttle`, Ligolo-ng (+ double pivot), `plink.exe`, shell direction |
+| 09 | Exploits, Tooling & Metasploit | 30 | `searchsploit`, exploit modification, MinGW cross-compilation, `msfvenom`, `multi/handler`, Meterpreter, Metasploit `check` & single-target rules |
+| 10 | Exam Essentials & Reporting | 22 | 2026 structure, scaled scoring, no bonus points, 24 reverts, AI chatbot ban, proof rules, modified-exploit docs, `.7z` upload |
 
-Question bank `js/questions.js` mein generated hai (`window.OSCP_CATEGORIES`, `window.OSCP_QUESTIONS`). Source facts `tools/facts/*.py` mein 266 facts hain; regenerate karne ke liye:
+To regenerate `js/questions.js` after editing `tools/facts/*.py`:
 
 ```bash
 python3 tools/generate_questions.py
 ```
 
-Generator category counts, 7-field fact schema, unique IDs/stems/terms/actions, 4 unique options, answer index, all-scenario type aur explanations validate karta hai.
+## Game Modes
 
-## Game modes
+| Mode | Questions | Time | Pass / Benchmark | Feedback |
+|------|-----------|------|------------------|----------|
+| Quick Play | 20 random scenarios | No limit | — | Instant + explanation |
+| Exam Sprint | 100 practice-weighted | 90:00 countdown | 80%+ practice benchmark (unofficial) | After submit; unanswered = wrong |
+| Campaign | 10 stages, 22–90 Q each | No limit | 60%+ per stage | Instant; unlocks next stage |
+| Domain Drill | 10 Q / 25 Q / all | No limit | — | Instant; always unlocked |
+| Review Mistakes | Wrong-answer queue | No limit | — | Instant; correct answer clears it |
 
-| Mode | Questions | Time | Pass / benchmark rule | Feedback |
-|------|-----------|------|-----------------------|----------|
-| **Quick Play** | 20 random scenarios | No limit | — | Instant + explanation |
-| **Exam Sprint** | 100 practice-weighted (unofficial blueprint) | 90:00 countdown | 80%+ practice benchmark (official pass/fail nahi) | Sirf submit ke baad; unanswered = wrong |
-| **Campaign** | 10 stages, 16–90 Q each | No limit | 60%+ per stage | Instant; clear karne par next stage unlock |
-| **Domain Drill** | 10 Q / 25 Q (jahan available) / all | No limit | — | Instant; hamesha available (locked stage bhi) |
-| **Review Mistakes** | Wrong-answer queue | No limit | — | Instant; sahi answer queue se remove karta hai |
+> **Note:** The 90-minute Exam Sprint is an unofficial knowledge check — not the 23h45m practical exam and not a prediction of your official scaled score.
 
-### Exam Sprint ke andar
+## XP, Ranks & Progress
 
-- **100 questions Arena ke unofficial 2026 hands-on practice blueprint ke hisaab se weighted** hain: **8 exam essentials/reporting**, 26 AD, 12 Linux privesc, 12 Windows privesc, 11 web, 7 recon, 7 SQLi, 6 password, 6 pivoting, 5 tooling. Iska matlab **92/100 questions practical domains** se hain aur sirf 8 exam essentials/reporting se. Ye official published exam percentages nahi hain — actual exam ke domain weightings publish nahi hote; blueprint sirf 2026 exam focus ke hisaab se practice priority deta hai.
-- 100-question palette se kisi bhi question par jump karo; question **mark for review** aur answer **clear** kar sakte ho.
-- Last question par **Submit exam** — confirm modal unanswered count batata hai. Timer khatam hote hi exam auto-submit ho jata hai.
-- Submit ke baad full result: raw score, **practice benchmark** status, domain breakdown, aur har missed/skipped question ka correct answer + explanation.
-- **Important:** 90-minute Exam Sprint sirf ek knowledge check hai — ye actual 23h45m practical exam nahi hai aur official scaled score predict nahi karta. Official OSCP+ ab equated scaled scoring (100–500, 400 pass) use karta hai, isliye app raw 70% ko pass/fail nahi batata.
+- **XP per correct answer:** easy `+10`, medium `+15`, hard `+20`.
+- **Ranks:** Recon Rookie → Port Whisperer → Shell Scout → PrivEsc Operator → Domain Striker → Path Finder → Red Team Ace → Arena Legend → Arena Myth.
+- Mastery and explored counts appear dynamically on each stage card.
+- All progress is saved locally in browser `localStorage` under `oscpArena.v2` (XP, ranks, answers, mistake queue, stage bests, last 8 runs, and audio toggle). Use Reset in the top bar to clear progress.
 
-## XP, ranks aur progress
-
-- Correct answer par XP: easy **+10**, medium **+15**, hard **+20**.
-- Ranks: Recon Rookie → Port Whisperer → Shell Scout → PrivEsc Operator → Domain Striker → Path Finder → Red Team Ace → Arena Legend → Arena Myth.
-- Har domain ki **Mastery** aur **Explored** count stage cards par dikhti hai; stage question counts dynamic hain (16–90).
-- **Review Mistakes** queue mein har galat question aata hai; kisi bhi mode mein sahi answer karne par remove ho jata hai.
-- Progress `localStorage` key **`oscpArena.v2`** mein save hota hai: XP, ranks, answers, wrong queue, stage best scores/clears, last 8 runs ki history, aur sound setting. v1 ki purani stale progress automatically ignore ho jati hai.
-- **Reset** top bar se: confirm karne ke baad sab progress clear ho jata hai.
-
-## Keyboard shortcuts
+## Keyboard Shortcuts
 
 | Key | Action |
 |-----|--------|
-| `1`–`4` ya `A`–`D` | Option select karo |
-| `Enter` | Next / Finish / Exam mein Next |
-| `←` / `→` | Exam Sprint mein previous / next question |
-| `M` | Exam mein question mark/unmark karo |
-| `Esc` | Modal band karo; quiz mein exit confirm kholo |
+| `1–4` or `A–D` | Select an option |
+| `Enter` | Next / Finish / Exam Next |
+| `←` / `→` | Previous / Next question in Exam Sprint |
+| `M` | Mark / unmark question for review in Exam Sprint |
+| `Esc` | Close modal or open exit confirmation |
 
-## Project structure
+## Project Structure
 
-```
+```text
 oscp-arena/
 ├── index.html                  # Markup: home, quiz, result, modals
 ├── css/style.css               # Dark operator-console responsive theme
@@ -124,13 +114,11 @@ oscp-arena/
 
 ## Notes
 
-- Sound effects Web Audio se generate hote hain (koi audio file nahi); top bar se mute/unmute kar sakte ho.
-- Koi tracking, analytics, network request ya account nahi hai. Sab kuch local browser mein chalta hai.
-- Game ko fullscreen/mobile par bhi khel sakte ho; layout responsive hai.
-- Ye knowledge trainer hands-on OSCP+ exam ka replacement nahi hai — iske saath labs, enumeration/privesc/AD practice, proof screenshots aur reporting practice continue rakho.
-- Rules samay ke saath change ho sakte hain; exam dene se pehle official OffSec exam guide aur FAQ current version zaroor padho.
+- Sound effects are generated with Web Audio (no external audio files) and can be muted from the top bar.
+- No tracking, analytics, external network requests, or accounts — everything runs locally in your browser.
+- Always double-check the latest official OffSec Exam Guide and FAQ before your exam date.
 
-## Verification checklist (developer)
+## Developer Verification
 
 ```bash
 node --check js/app.js
