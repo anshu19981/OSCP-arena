@@ -1,5 +1,8 @@
 # OSCP Arena — 532 Scenario Questions (OSCP+ 2026 Trainer)
 
+![Uploading 2026-12-29_21-56.png…]()
+
+
 An offline, browser-based practice game designed to train the knowledge layer behind practical tools, commands, and attack workflows in the current OSCP+ exam scope. It features **532 practical scenario-based questions** across 10 exam-aligned domains, with instant feedback, a hands-on-focused Exam Sprint, Campaign mode, mistake review, XP, and ranks.
 
 > **Disclaimer:** This is an **unofficial** practice trainer and is not affiliated with OffSec or OSCP. It contains no real exam questions. OSCP+ is a 23h45m hands-on practical exam — be sure to pair this trainer with live labs, standalone boxes, Active Directory chains, proof screenshots, and report-writing practice.
